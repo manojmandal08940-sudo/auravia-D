@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURAVIA by DIGISPARK | One Brain. Infinite Possibilities.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #06080d;
+      --bg-card: #10141f;
+      --bg-card-hover: #161c2c;
+      --primary: #3b82f6;
+      --secondary: #8b5cf6;
+      --accent-teal: #14b8a6;
+      --accent-green: #22c55e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+
+    /* Top Bar */
+    .top-bar {
+      background: linear-gradient(90deg, #1d4ed8, #4f46e5);
+      color: #fff; text-align: center; font-size: 0.78rem; font-weight: 600; padding: 8px 15px;
+    }
+
+    /* Header */
+    header {
+      display: flex; justify-content: space-between; align-items: center; padding: 16px 6%;
+      border-bottom: 1px solid var(--border-color); background: rgba(6, 8, 13, 0.9);
+      backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100;
+    }
+    .brand-title { font-size: 1.45rem; font-weight: 800; letter-spacing: 1px; }
+    .brand-sub { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 2px; font-weight: 600; }
+
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a.nav-item { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+    .nav-links a.nav-item:hover { color: #fff; }
+    @media (max-width: 768px) { .nav-links a.nav-item { display: none; } }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff; padding: 10px 22px; border-radius: 50px; text-decoration: none;
+      font-weight: 600; font-size: 0.9rem; transition: 0.2s; display: inline-block; border: none; cursor: pointer;
+    }
+    .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35); }
+
+    .btn-outline {
+      border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main);
+      padding: 10px 22px; border-radius: 50px; text-decoration: none; font-weight: 600;
+      font-size: 0.9rem; transition: 0.2s; cursor: pointer; display: inline-block;
+    }
+    .btn-outline:hover { background: var(--bg-card-hover); border-color: rgba(255,255,255,0.25); }
+
+    /* Hero */
+    .hero {
+      text-align: center; padding: 65px 6% 50px;
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.16), transparent 60%);
+    }
+    .tagline { color: var(--primary); font-weight: 700; font-size: 0.82rem; letter-spacing: 2px; margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
+    .hero h1 span { background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { max-width: 680px; margin: 0 auto 28px; color: var(--text-muted); font-size: 1.02rem; }
+    .hero-buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    section { padding: 55px 6%; max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 40px; }
+    .section-header h2 { font-size: 1.95rem; font-weight: 800; margin-bottom: 8px; }
+    .section-header p { color: var(--text-muted); font-size: 0.96rem; }
+
+    /* Ecosystem Grid */
+    .ecosystem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .eco-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 26px; }
+    .eco-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; margin-bottom: 12px; }
+    .badge-neuro { background: rgba(20, 184, 166, 0.15); color: #2dd4bf; }
+    .badge-nexus { background: rgba(139, 92, 246, 0.15); color: #c084fc; }
+    .badge-vajra { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+    .eco-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .eco-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Interactive Hub: ROI Calculator + Live AI Demo */
+    .smart-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .hub-box {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px;
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hub-box h3 { font-size: 1.3rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .hub-sub { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px; }
+
+    /* ROI Controls */
+    .slider-group { margin-bottom: 18px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .roi-result {
+      background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 12px; padding: 16px; margin-top: 10px;
+    }
+    .roi-stats { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; }
+    .roi-stat-item strong { display: block; font-size: 1.35rem; color: #60a5fa; }
+    .roi-stat-item span { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Live AI Chat Demo */
+    .chat-window {
+      background: #090c14; border: 1px solid var(--border-color); border-radius: 12px;
+      height: 210px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;
+    }
+    .msg { max-width: 85%; padding: 9px 13px; border-radius: 12px; font-size: 0.86rem; line-height: 1.4; }
+    .msg.bot { background: #182032; color: #e2e8f0; align-self: flex-start; border-bottom-left-radius: 2px; }
+    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
+    .quick-prompts { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #cbd5e1;
+      font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; cursor: pointer;
+    }
+    .chip:hover { background: rgba(59, 130, 246, 0.2); border-color: var(--primary); }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input-row input {
+      flex: 1; background: #090c14; border: 1px solid var(--border-color); border-radius: 50px;
+      padding: 9px 15px; color: #fff; font-size: 0.88rem; outline: none;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+    .price-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px;
+      padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
+    }
+    .price-card.featured { border: 2px solid var(--primary); background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), var(--bg-card)); }
+    .popular-tag {
+      position: absolute; top: -12px; right: 18px; background: var(--primary); color: #fff;
+      font-size: 0.7rem; font-weight: 700; padding: 3px 12px; border-radius: 20px;
+    }
+    .plan-name { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+    .plan-price { font-size: 1.95rem; font-weight: 800; margin-bottom: 4px; }
+    .plan-price span { font-size: 0.82rem; font-weight: 500; color: var(--text-muted); }
+    .plan-desc { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 18px; }
+    .feature-list { list-style: none; margin-bottom: 24px; }
+    .feature-list li { font-size: 0.88rem; margin-bottom: 9px; color: #cbd5e1; display: flex; align-items: flex-start; gap: 8px; }
+    .feature-list li::before { content: "✓"; color: var(--accent-green); font-weight: 800; }
+    .card-actions { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Vajra Banner */
+    .vajra-banner {
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.35), rgba(16, 20, 31, 0.95));
+      border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 18px; padding: 28px;
+      margin-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+    }
+    .vajra-info h3 { font-size: 1.35rem; color: #4ade80; margin-bottom: 4px; }
+    .vajra-info p { color: #cbd5e1; font-size: 0.92rem; }
+
+    /* FAQ Accordion */
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px 20px;
+    }
+    summary { font-weight: 600; font-size: 0.98rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: "+"; font-size: 1.3rem; color: var(--primary); }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; color: var(--text-muted); font-size: 0.9rem; }
+
+    /* UPI Checkout Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px);
+      display: none; justify-content: center; align-items: center; z-index: 1000; padding: 16px;
+    }
+    .modal-box {
+      background: #121726; border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 20px;
+      max-width: 420px; width: 100%; padding: 28px; text-align: center; position: relative;
+    }
+    .close-modal {
+      position: absolute; top: 14px; right: 18px; background: none; border: none;
+      color: var(--text-muted); font-size: 1.5rem; cursor: pointer;
+    }
+    .upi-box {
+      background: #090c14; border: 1px dashed var(--primary); border-radius: 12px;
+      padding: 16px; margin: 16px 0;
+    }
+    .upi-amount { font-size: 1.8rem; font-weight: 800; color: #4ade80; margin: 4px 0; }
+    .upi-id-pill {
+      display: inline-block; background: rgba(255,255,255,0.08); padding: 6px 14px;
+      border-radius: 8px; font-family: monospace; font-size: 0.95rem; margin-top: 8px; color: #fff;
+    }
+
+    /* Footer & Floating WA */
+    footer {
+      border-top: 1px solid var(--border-color); padding: 40px 6% 90px;
+      text-align: center; color: var(--text-muted); font-size: 0.88rem;
+    }
+    .footer-details { margin-bottom: 14px; line-height: 1.8; }
+    .footer-details strong { color: var(--text-main); }
+
+    .whatsapp-float {
+      position: fixed; bottom: 20px; right: 20px; background-color: #25d366; color: #fff;
+      padding: 12px 20px; border-radius: 50px; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      display: flex; align-items: center; gap: 8px; z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    DIGISPARK | UDYAM-OD-12-0045138 | Jagatsinghpur, Odisha | FINAL PRODUCT: AURAVIA
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div>
+      <div class="brand-title">🧠 AURAVIA</div>
+      <div class="brand-sub">BY DIGISPARK</div>
+    </div>
+    <nav class="nav-links">
+      <a href="#ecosystem" class="nav-item">System</a>
+      <a href="#interactive" class="nav-item">Live AI & ROI</a>
+      <a href="#pricing" class="nav-item">Plans</a>
+      <a href="#faq" class="nav-item">FAQ</a>
+      <a href="#pricing" class="btn-gradient">Get Started →</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="tagline">✦ ONE BRAIN. INFINITE POSSIBILITIES. ✦</div>
+    <h1>Your Business Will Now<br><span>Run On Auto Pilot!</span></h1>
+    <p>
+      AURAVIA by DIGISPARK एक ही सिस्टम के अंदर <strong>NeuroAuto AI + NEXUS Analytics + VAJRA Cyber Security</strong> को जोड़ता है — ताकि हर लीड को 2 मिनट में जवाब मिले और आपका बिज़नेस 24/7 बढ़े।
+    </p>
+    <div class="hero-buttons">
+      <a href="#interactive" class="btn-gradient">Live AI Demo Test Karein →</a>
+      <a href="#pricing" class="btn-outline">Plans & UPI Checkout</a>
+    </div>
+  </div>
+
+  <!-- 1. Unified Ecosystem -->
+  <section id="ecosystem">
+    <div class="section-header">
+      <h2>No New Project – Only One Brain</h2>
+      <p>अलग-अलग टूल्स नहीं, एक ही स्मार्ट सिस्टम में सब कुछ जुड़ा हुआ है</p>
+    </div>
+    <div class="ecosystem-grid">
+      <div class="eco-card">
+        <span class="eco-badge badge-neuro">NEUROAUTO ENGINE</span>
+        <h3>Smart AI & Lead Automation</h3>
+        <p>24/7 AI चैटबॉट, व्हाट्सएप और ईमेल ऑटोमेशन जो आपके 90% कस्टमर सवालों का जवाब 2 मिनट के अंदर देता है।</p>
+      </div>
+      <div class="eco-card">
+        <span class="eco-badge badge-nexus">NEXUS REVENUE</span>
+        <h3>Order & Payment Tracking</h3>
+        <p>ऑटोमैटिक पेमेंट ट्रैकिंग, डेटा विज़ुअलाइज़ेशन और प्रेडिक्टिव रिपोर्ट्स जो आपकी सेल को ट्रैक और ग्रो करती हैं।</p>
+      </div>
+      <div class="eco-card">
+        <span class="eco-badge badge-vajra">VAJRA PRO SHIELD</span>
+        <h3>24/7 Cyber Security</h3>
+        <p>भारत का सबसे किफायती साइबर कवच। आपकी वेबसाइट, बिज़नेस डेटा और पेमेंट सिस्टम की पूरी सुरक्षा।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Connected Interactive Hub: ROI Calculator + Live AI Demo -->
+  <section id="interactive">
+    <div class="section-header">
+      <h2>Khud Check Karein: Live AI Demo & Savings</h2>
+      <p>पहले अपना समय और पैसा बचाना कैलकुलेट करें, फिर लाइव AI असिस्टेंट से बात करके देखें</p>
+    </div>
+
+    <div class="smart-hub">
+      <!-- ROI Calculator -->
+      <div class="hub-box">
+        <div>
+          <h3>📊 Business Savings Calculator</h3>
+          <p class="hub-sub">अपनी रोज़ की कस्टमर इंक्वायरी (Leads) चुनें और देखें AURAVIA कितनी बचत करेगा:</p>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Daily Customer Leads / Messages:</span>
+              <span id="leadsVal" style="color:#60a5fa;">30 Leads/day</span>
+            </div>
+            <input type="range" id="leadsSlider" min="5" max="200" value="30" oninput="updateROI()">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Average Order Value (₹):</span>
+              <span id="orderVal" style="color:#60a5fa;">₹1,500</span>
+            </div>
+            <input type="range" id="orderSlider" min="500" max="10000" step="500" value="1500" oninput="updateROI()">
+          </div>
+        </div>
+
+        <div class="roi-result">
+          <div style="font-size:0.82rem; color:#cbd5e1;">Estimated Monthly Benefit with AURAVIA:</div>
+          <div class="roi-stats">
+            <div class="roi-stat-item">
+              <strong id="hoursSaved">45 Hrs</strong>
+              <span>मैन्युअल समय की बचत</span>
+            </div>
+            <div class="roi-stat-item">
+              <strong id="extraRev">₹27,000</strong>
+              <span>फ़ास्ट रिप्लाई से एक्स्ट्रा सेल</span>
+            </div>
+          </div>
+          <a href="#pricing" class="btn-gradient" style="width:100%; text-align:center; margin-top:14px; padding:9px;">
+            Apne Liye Best Plan Chunein ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Live AI Assistant Widget -->
+      <div class="hub-box">
+        <div>
+          <h3>🤖 AURAVIA Live AI Assistant</h3>
+          <p class="hub-sub">देखें कैसे आपका AI आपके ग्राहकों को 2 सेकंड में जवाब देगा:</p>
+
+          <div class="chat-window" id="chatWindow">
+            <div class="msg bot">Namaste! Main <strong>AURAVIA AI</strong> hoon. Aap apne business ko auto-pilot par kaise chalana chahte hain? Neeche click karein ya apna sawal likhein!</div>
+          </div>
+
+          <div class="quick-prompts">
+            <span class="chip" onclick="sendQuick('Pricing kya hai?')">Pricing kya hai?</span>
+            <span class="chip" onclick="sendQuick('Free demo kaise milega?')">Free demo kaise milega?</span>
+            <span class="chip" onclick="sendQuick('VAJRA PRO kya hai?')">VAJRA PRO kya hai?</span>
+            <span class="chip" onclick="sendQuick('Refund guarantee kya hai?')">Refund guarantee?</span>
+          </div>
+        </div>
+
+        <div class="chat-input-row">
+          <input type="text" id="userChatInput" placeholder="Yahan apna sawal likhein..." onkeypress="if(event.key==='Enter') handleChat()">
+          <button class="btn-gradient" style="padding:9px 18px;" onclick="handleChat()">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Unified Pricing + Direct UPI Checkout -->
+  <section id="pricing">
+    <div class="section-header">
+      <h2>Unified Plans & Instant UPI Activation</h2>
+      <p>कोई भी प्लान चुनें — सीधे UPI से पेमेंट करें या WhatsApp पर 5-मिनट डेमो बुक करें</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Free Trial -->
+      <div class="price-card">
+        <div>
+          <div class="plan-name">0. Free Trial</div>
+          <div class="plan-price">₹0 <span>/ Forever</span></div>
+          <div class="plan-desc">सिस्टम को परखने और शुरुआत करने के लिए</div>
+          <ul class="feature-list">
+            <li>Basic Workflow Automation</li>
+            <li>AI Chatbot (Limited Queries)</li>
+            <li>Basic Data Visualization Trial</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20DIGISPARK,%20mujhe%20AURAVIA%20Free%20Trial%20(Rs.0)%20activate%20karna%20hai." target="_blank" class="btn-outline" style="text-align:center;">Activate Free Trial</a>
+        </div>
+      </div>
+
+      <!-- Starter Plan -->
+      <div class="price-card">
+        <div>
+          <div class="plan-name">1. Starter Plan</div>
+          <div class="plan-price">₹999 <span>/ महीना</span></div>
+          <div class="plan-desc">छोटे बिज़नेस और प्रोफेशनल्स के लिए</div>
+          <ul class="feature-list">
+            <li>1 Year Hosting + Free SSL</li>
+            <li>1 Business Email + Support</li>
+            <li>Order + Payment Auto Tracking</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button onclick="openCheckout('Starter Plan', 999)" class="btn-gradient">Pay ₹999 via UPI</button>
+          <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20mujhe%20Starter%20Plan%20(Rs.999)%20ka%20demo%20chahiye." target="_blank" class="btn-outline" style="text-align:center; font-size:0.82rem;">WhatsApp Demo</a>
+        </div>
+      </div>
+
+      <!-- Pro Growth Plan -->
+      <div class="price-card featured">
+        <span class="popular-tag">MOST POPULAR</span>
+        <div>
+          <div class="plan-name">2. Pro Growth</div>
+          <div class="plan-price">₹3,999 <span>/ महीना</span></div>
+          <div class="plan-desc">तेज़ ग्रोथ और फुल ऑटोमेशन के लिए</div>
+          <ul class="feature-list">
+            <li>Advanced Hosting + Free Domain</li>
+            <li>Email Automation + SEO</li>
+            <li>Advanced AI Integration</li>
+            <li>Predictive Analytics Reports</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button onclick="openCheckout('Pro Growth Plan', 3999)" class="btn-gradient">Pay ₹3,999 via UPI</button>
+          <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20mujhe%20Pro%20Growth%20Plan%20(Rs.3999)%20ka%20demo%20chahiye." target="_blank" class="btn-outline" style="text-align:center; font-size:0.82rem;">WhatsApp Demo</a>
+        </div>
+      </div>
+
+      <!-- Enterprise Plan -->
+      <div class="price-card">
+        <div>
+          <div class="plan-name">3. Enterprise Premium</div>
+          <div class="plan-price">₹9,999 <span>/ महीना</span></div>
+          <div class="plan-desc">कम्प्लीट एंटरप्राइज ऑटो-पायलट सूट</div>
+          <ul class="feature-list">
+            <li>Cloud Hosting + Security</li>
+            <li>Custom AI Scripts + Workflows</li>
+            <li>Marketing + Webinar Automation</li>
+            <li>Priority 24/7 VIP Support</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button onclick="openCheckout('Enterprise Premium', 9999)" class="btn-gradient">Pay ₹9,999 via UPI</button>
+          <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20mujhe%20Enterprise%20Premium%20(Rs.9999)%20ke%20baare%20mein%20baat%20karni%20hai." target="_blank" class="btn-outline" style="text-align:center; font-size:0.82rem;">Book Consultation</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vajra Pro Add-on -->
+    <div class="vajra-banner">
+      <div class="vajra-info">
+        <h3>🛡️ VAJRA PRO – ₹499 Only</h3>
+        <p>India's Most Affordable Cyber Shield — किसी भी प्लान के साथ जोड़ें और अपने बिज़नेस को साइबर खतरों से सुरक्षित रखें।</p>
+      </div>
+      <button onclick="openCheckout('VAJRA PRO Cyber Shield', 499)" class="btn-gradient">Activate for ₹499 →</button>
+    </div>
+  </section>
+
+  <!-- 4. FAQ & Trust Guarantee -->
+  <section id="faq">
+    <div class="section-header">
+      <h2>Aksar Puche Jane Wale Sawal (FAQ)</h2>
+      <p>आपके बिज़नेस और पेमेंट सुरक्षा से जुड़ी पूरी पारदर्शिता</p>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>1. Free Demo kaise aur kitni der mein milega?</summary>
+        <p>WhatsApp बटन पर क्लिक करते ही हमारी टीम आपसे जुड़ती है और सिर्फ 5 मिनट के अंदर आपको लाइव डेमो दिखा देती है।</p>
+      </details>
+      <details>
+        <summary>2. Payment aur Work Guarantee kya hai?</summary>
+        <p>आप सीधे UPI के ज़रिए सुरक्षित पेमेंट कर सकते हैं। कस्टम सेटअप और पायलट प्रोजेक्ट्स में 50% एडवांस और काम पूरा होने पर बाकी 50% की सुविधा व रिफंड गारंटी उपलब्ध है।</p>
+      </details>
+      <details>
+        <summary>3. Kya NeuroAuto, NEXUS aur VAJRA PRO ek hi dashboard mein milte hain?</summary>
+        <p>जी हाँ! "No New Project – Only One Brain" सिद्धांत के तहत ये तीनों सिस्टम AURAVIA के एक ही डैशबोर्ड में जुड़े रहते हैं।</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-details">
+      <strong>Manoj Mandal | DIGISPARK</strong><br>
+      Raghunathpur, Jagatsinghpur, Odisha - 754132<br>
+      Udyam Registration No: <strong>UDYAM-OD-12-0045138</strong>
+    </div>
+    <p>© 2026 DIGISPARK | AURAVIA – One Brain. Infinite Possibilities.</p>
+    <p style="font-size: 0.78rem; margin-top: 6px;">NEUROAUTO + NEXUS + VAJRA PRO – All Inside AURAVIA</p>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Manoj,%20mujhe%20AURAVIA%20ka%205-minute%20Free%20Demo%20chahiye!" target="_blank" class="whatsapp-float">
+    💬 WhatsApp Demo
+  </a>
+
+  <!-- Smart UPI Checkout Modal -->
+  <div class="modal-overlay" id="upiModal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeCheckout()">×</button>
+      <div style="font-size:0.8rem; color:#60a5fa; font-weight:700;">AURAVIA INSTANT UPI CHECKOUT</div>
+      <h3 id="modalPlanName" style="margin-top:6px; font-size:1.35rem;">Starter Plan</h3>
+      <div class="upi-box">
+        <div style="font-size:0.82rem; color:#94a3b8;">Payable Amount</div>
+        <div class="upi-amount" id="modalAmount">₹999</div>
+        <div style="font-size:0.8rem; color:#cbd5e1; margin-top:6px;">UPI ID par pay karein:</div>
+        <div class="upi-id-pill" id="upiIdText">yourupi@okaxis</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a id="upiDeepLink" href="#" class="btn-gradient">Open UPI App (GPay / PhonePe / Paytm)</a>
+        <a id="waConfirmLink" href="#" target="_blank" class="btn-outline" style="font-size:0.85rem;">
+          Payment Done? Send Screenshot on WhatsApp →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connected JavaScript Logic -->
+  <script>
+    // 1. ROI Calculator Logic
+    function updateROI() {
+      const leads = parseInt(document.getElementById('leadsSlider').value);
+      const orderVal = parseInt(document.getElementById('orderSlider').value);
+      document.getElementById('leadsVal').innerText = leads + " Leads/day";
+      document.getElementById('orderVal').innerText = "₹" + orderVal.toLocaleString('en-IN');
+
+      // Approx 3 mins saved per lead daily * 30 days
+      const hours = Math.round((leads * 3 * 30) / 60);
+      // Approx 2% extra conversion from instant 2-min AI reply
+      const extraSales = Math.round((leads * 30 * 0.02) * orderVal);
+
+      document.getElementById('hoursSaved').innerText = hours + " Hrs";
+      document.getElementById('extraRev').innerText = "₹" + extraSales.toLocaleString('en-IN');
+    }
+
+    // 2. Live AI Assistant Logic
+    function sendQuick(text) {
+      document.getElementById('userChatInput').value = text;
+      handleChat();
+    }
+
+    function handleChat() {
+      const input = document.getElementById('userChatInput');
+      const query = input.value.trim();
+      if (!query) return;
+
+      const chatWin = document.getElementById('chatWindow');
+      chatWin.innerHTML += `<div class="msg user">${query}</div>`;
+      input.value = "";
+
+      let reply = "Badhiya sawal! AURAVIA aapke business ke liye AI + Automation + Security sab ek hi dashboard mein laata hai. 5-minute live demo ke liye neeche WhatsApp button dabayein!";
+      const q = query.toLowerCase();
+
+      if (q.includes("price") || q.includes("pricing") || q.includes("plan") || q.includes("kitna")) {
+        reply = "Hamare plans ₹0 (Free Trial) se shuru hote hain! Starter ₹999/mo, Pro Growth ₹3,999/mo aur Enterprise ₹9,999/mo hai. Aap UPI se turant activate kar sakte hain.";
+      } else if (q.includes("demo") || q.includes("trial")) {
+        reply = "Aap abhi ₹0 Free Trial shuru kar sakte hain ya WhatsApp par message karke 5 minute mein live demo le sakte hain!";
+      } else if (q.includes("vajra") || q.includes("security")) {
+        reply = "VAJRA PRO sirf ₹499 mein India ka sabse affordable Cyber Shield hai jo aapki website aur data ko 24/7 surakshit rakhta hai.";
+      } else if (q.includes("refund") || q.includes("guarantee")) {
+        reply = "Hum 50% upfront aur kaam pura hone par 50% payment model aur refund guarantee ke saath kaam karte hain, taaki aapko 100% bharosa rahe.";
+      }
+
+      setTimeout(() => {
+        chatWin.innerHTML += `<div class="msg bot">${reply}</div>`;
+        chatWin.scrollTop = chatWin.scrollHeight;
+      }, 400);
+    }
+
+    // 3. Connected UPI Checkout Modal Logic
+    const YOUR_UPI_ID = "9337043811@cnb"; // Yahan apni UPI ID dalein
+    const YOUR_WHATSAPP = "919337043811"; // Yahan apna WhatsApp number dalein
+
+    function openCheckout(planName, amount) {
+      document.getElementById('modalPlanName').innerText = planName;
+      document.getElementById('modalAmount').innerText = "₹" + amount.toLocaleString('en-IN');
+      document.getElementById('upiIdText').innerText = YOUR_UPI_ID;
+
+      // Mobile UPI App Deep Link
+      const upiUrl = `upi://pay?pa=${YOUR_UPI_ID}&pn=DIGISPARK%20AURAVIA&am=${amount}&cu=INR&tn=${encodeURIComponent(planName)}`;
+      document.getElementById('upiDeepLink').href = upiUrl;
+
+      // WhatsApp Confirmation Link
+      const waMsg = `Hi Manoj, maine AURAVIA ke *${planName} (₹${amount})* ke liye UPI payment kar diya hai. Kripya mera account activate karein.`;
+      document.getElementById('waConfirmLink').href = `https://wa.me/${YOUR_WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
+
+      document.getElementById('upiModal').style.display = "flex";
+    }
+
+    function closeCheckout() {
+      document.getElementById('upiModal').style.display = "none";
+    }
+  </script>
+</body>
+</html>
